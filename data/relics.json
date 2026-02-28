@@ -1,0 +1,93 @@
+{
+    "relics": [
+        {
+            "id": "kanji_amulet",
+            "name": "漢字のお守り",
+            "icon": "📿",
+            "description": "最大HPが10アップ",
+            "rarity": "common",
+            "effect": {
+                "type": "maxHpUp",
+                "value": 10
+            }
+        },
+        {
+            "id": "ink_stone",
+            "name": "硯石",
+            "icon": "🪨",
+            "description": "ターン開始時のドローが1枚増加",
+            "rarity": "common",
+            "effect": {
+                "type": "extraDraw",
+                "value": 1
+            }
+        },
+        {
+            "id": "golden_brush",
+            "name": "金の筆",
+            "icon": "🖌️",
+            "description": "全攻撃力+2",
+            "rarity": "uncommon",
+            "effect": {
+                "type": "attackBonus",
+                "value": 2
+            }
+        },
+        {
+            "id": "ancient_scroll",
+            "name": "古代の巻物",
+            "icon": "📜",
+            "description": "エナジーの最大値が1増加",
+            "rarity": "rare",
+            "effect": {
+                "type": "maxEnergyUp",
+                "value": 1
+            }
+        },
+        {
+            "id": "reading_glasses",
+            "name": "読書メガネ",
+            "icon": "👓",
+            "description": "漢字正解時にHP2回復",
+            "rarity": "uncommon",
+            "effect": {
+                "type": "healOnCorrect",
+                "value": 2
+            }
+        },
+        {
+            "id": "paper_shield",
+            "name": "紙の盾",
+            "icon": "🛡️",
+            "description": "ターン開始時にブロック3獲得",
+            "rarity": "common",
+            "effect": {
+                "type": "startBlock",
+                "value": 3
+            }
+        },
+        {
+            "id": "wisdom_crown",
+            "name": "知恵の王冠",
+            "icon": "👑",
+            "description": "正答率80%以上でダメージ1.3倍",
+            "rarity": "rare",
+            "effect": {
+                "type": "accuracyDamageBonus",
+                "threshold": 80,
+                "multiplier": 1.3
+            }
+        },
+        {
+            "id": "lucky_eraser",
+            "name": "幸運の消しゴム",
+            "icon": "🧽",
+            "description": "不正解でもHP1回復",
+            "rarity": "uncommon",
+            "effect": {
+                "type": "healOnWrong",
+                "value": 1
+            }
+        }
+    ]
+}

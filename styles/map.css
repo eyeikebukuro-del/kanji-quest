@@ -1,0 +1,539 @@
+/* ========== ワールドマップ画面 (iPhone縦型) ========== */
+
+.map-container {
+    width: 100%;
+    height: 100vh;
+    max-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 50%, #0d1b2a 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Act別背景 */
+.map-container.act-forest {
+    background: linear-gradient(180deg, #0a2810 0%, #1a3a1a 40%, #0d2b12 100%);
+}
+
+.map-container.act-cave {
+    background: linear-gradient(180deg, #1a0a2e 0%, #2d1548 40%, #1a0d2e 100%);
+}
+
+.map-container.act-library {
+    background: linear-gradient(180deg, #2e1a0a 0%, #4a2d15 40%, #2e1a0d 100%);
+}
+
+/* ヘッダー */
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.map-act-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.act-badge {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #fff;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.act-name {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+.map-player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.map-hp {
+    color: #ff6b6b;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.map-relics {
+    display: flex;
+    gap: 3px;
+    font-size: 16px;
+}
+
+/* ========== マップ本体（縦型、下から上へ進行） ========== */
+.map-path {
+    flex: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    /* 下から上へ */
+    justify-content: space-evenly;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 1;
+    gap: 0;
+}
+
+/* 各行 */
+.map-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    padding: 4px 0;
+}
+
+/* ノード */
+.map-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: transform 0.3s, filter 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.map-node:hover:not(.map-node-locked) {
+    transform: scale(1.15);
+}
+
+.map-node-locked {
+    opacity: 0.25;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.map-node-cleared {
+    opacity: 0.5;
+}
+
+.map-node-next {
+    animation: nodePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 0 transparent);
+    }
+
+    50% {
+        transform: scale(1.12);
+        filter: brightness(1.2) drop-shadow(0 0 12px rgba(255, 215, 0, 0.5));
+    }
+}
+
+.node-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ノードタイプ別色 */
+.node-battle .node-icon {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border-color: #e74c3c;
+}
+
+.node-elite .node-icon {
+    background: linear-gradient(135deg, #8e44ad, #9b59b6);
+    border-color: #9b59b6;
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.4);
+}
+
+.node-event .node-icon {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    border-color: #2ecc71;
+}
+
+.node-rest .node-icon {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    border-color: #3498db;
+}
+
+.node-boss .node-icon {
+    background: linear-gradient(135deg, #d4a017, #f39c12);
+    border-color: #f39c12;
+    box-shadow: 0 0 25px rgba(243, 156, 18, 0.5);
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+}
+
+.node-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.map-node-next .node-label {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.map-node-cleared .node-icon::after {
+    content: '✓';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 18px;
+    height: 18px;
+    background: #27ae60;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    border: 2px solid #1a1a2e;
+}
+
+/* ========== SVG接続線 ========== */
+.map-svg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.map-svg-overlay line {
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.map-svg-overlay line.line-active {
+    stroke: rgba(255, 215, 0, 0.5);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.3));
+}
+
+.map-svg-overlay line.line-cleared {
+    stroke: rgba(46, 204, 113, 0.4);
+    stroke-width: 2;
+}
+
+/* デッキ情報 */
+.map-deck-info {
+    padding: 8px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+
+/* スタートラベル */
+.map-start-label {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 4px 0;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+/* ========== イベントモーダル ========== */
+.event-modal-content {
+    max-width: 420px;
+    text-align: center;
+}
+
+.event-header {
+    margin-bottom: 12px;
+}
+
+.event-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.event-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+.event-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.event-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-choice-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.event-choice-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--accent-gold);
+    transform: translateX(4px);
+}
+
+.event-result {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(46, 204, 113, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.event-result-text {
+    color: #2ecc71;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ========== 休憩モーダル ========== */
+.rest-modal-content {
+    max-width: 360px;
+    text-align: center;
+}
+
+.rest-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+.rest-desc {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.rest-choices {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.rest-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 24px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--text-primary);
+    min-width: 130px;
+}
+
+.rest-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.rest-btn-heal:hover {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.15);
+}
+
+.rest-btn-upgrade:hover {
+    border-color: #f39c12;
+    background: rgba(243, 156, 18, 0.15);
+}
+
+.rest-btn-icon {
+    font-size: 30px;
+}
+
+.rest-btn-label {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.rest-btn-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ========== カード強化モーダル ========== */
+.upgrade-modal-content {
+    max-width: 500px;
+    text-align: center;
+}
+
+.upgrade-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+}
+
+.upgrade-desc {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.upgrade-cards {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+/* ========== レリック取得モーダル ========== */
+.relic-modal-content {
+    max-width: 340px;
+    text-align: center;
+}
+
+.relic-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 16px;
+}
+
+.relic-display {
+    padding: 20px;
+    background: rgba(255, 215, 0, 0.08);
+    border-radius: 14px;
+    border: 2px solid rgba(255, 215, 0, 0.2);
+    margin-bottom: 16px;
+}
+
+.relic-big-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+    animation: relicFloat 2s ease-in-out infinite;
+}
+
+@keyframes relicFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.relic-name {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.relic-desc {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ========== レリックバー ========== */
+.relic-bar {
+    display: flex;
+    gap: 3px;
+    font-size: 16px;
+}
+
+.relic-badge {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 5px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    cursor: help;
+    font-size: 14px;
+}
+
+/* ========== 画像透過処理 ========== */
+.character-sprite img {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    image-rendering: auto;
+    mix-blend-mode: screen;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+/* バトル背景 */
+#screen-battle {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#screen-battle.bg-forest {
+    background-image: linear-gradient(rgba(10, 40, 16, 0.6), rgba(13, 27, 42, 0.8)), url('../assets/bg/forest.png');
+}
+
+#screen-battle.bg-cave {
+    background-image: linear-gradient(rgba(26, 10, 46, 0.6), rgba(13, 27, 42, 0.8)), url('../assets/bg/cave.png');
+}
+
+#screen-battle.bg-library {
+    background-image: linear-gradient(rgba(46, 26, 10, 0.6), rgba(13, 27, 42, 0.8)), url('../assets/bg/library.png');
+}

@@ -1,0 +1,268 @@
+/* ==========================================
+   漢字クエスト - メインデザインシステム
+   ========================================== */
+
+/* CSS変数 */
+:root {
+  /* カラーパレット - ダークファンタジー和風 */
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a1f35;
+  --bg-surface: rgba(20, 27, 50, 0.9);
+  --bg-glass: rgba(15, 20, 40, 0.85);
+
+  --accent-gold: #f0c040;
+  --accent-gold-light: #ffd970;
+  --accent-red: #ef4444;
+  --accent-red-dark: #b91c1c;
+  --accent-blue: #3b82f6;
+  --accent-blue-light: #60a5fa;
+  --accent-green: #22c55e;
+  --accent-green-dark: #15803d;
+  --accent-purple: #a855f7;
+  --accent-purple-light: #c084fc;
+  --accent-orange: #f97316;
+  --accent-cyan: #06b6d4;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-gold: #fbbf24;
+
+  /* グラデーション */
+  --grad-fire: linear-gradient(135deg, #ef4444, #f97316);
+  --grad-ice: linear-gradient(135deg, #3b82f6, #06b6d4);
+  --grad-nature: linear-gradient(135deg, #22c55e, #06b6d4);
+  --grad-dark: linear-gradient(135deg, #6b21a8, #1e1b4b);
+  --grad-gold: linear-gradient(135deg, #f0c040, #f97316);
+  --grad-card-attack: linear-gradient(180deg, #3d1111, #1a0808);
+  --grad-card-defense: linear-gradient(180deg, #0f1f3d, #080d1a);
+  --grad-card-skill: linear-gradient(180deg, #132e13, #081408);
+  --grad-card-power: linear-gradient(180deg, #2d1050, #140828);
+
+  /* サイズ */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* フォント */
+  --font-main: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  --font-display: 'Zen Maru Gothic', serif;
+
+  /* シャドウ */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-glow-gold: 0 0 20px rgba(240,192,64,0.3);
+  --shadow-glow-red: 0 0 20px rgba(239,68,68,0.3);
+  --shadow-glow-blue: 0 0 20px rgba(59,130,246,0.3);
+
+  /* アニメーション */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* リセット */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(99, 52, 186, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(240, 192, 64, 0.05) 0%, transparent 40%);
+}
+
+/* 画面切替 */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.screen.active {
+  display: flex;
+  opacity: 1;
+}
+
+.screen.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+.screen.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 共通ボタン */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.menu-btn-primary {
+  background: var(--grad-fire);
+  color: white;
+  box-shadow: var(--shadow-md), var(--shadow-glow-red);
+}
+.menu-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(239,68,68,0.5);
+}
+.menu-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.menu-btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-sm);
+}
+.menu-btn-secondary:hover {
+  background: #232a45;
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--shadow-glow-gold);
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-secondary);
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  margin-top: 20px;
+}
+.back-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+  background: rgba(240,192,64,0.1);
+}
+
+.icon-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  color: var(--text-primary);
+}
+.icon-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.1);
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.screen-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+/* ユーティリティアニメーション */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(240,192,64,0.3); }
+  50% { box-shadow: 0 0 20px rgba(240,192,64,0.6); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes damageFlash {
+  0% { filter: brightness(1); }
+  25% { filter: brightness(2) saturate(0); }
+  50% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
+}
+@keyframes spinIn {
+  from { opacity: 0; transform: rotate(-10deg) scale(0.8); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+/* スクロールバー */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }

@@ -1,0 +1,301 @@
+/* ==========================================
+   漢字クエスト - ホーム画面
+   ========================================== */
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* タイトル */
+.title-area {
+    text-align: center;
+    animation: slideUp 0.8s ease;
+}
+
+.game-title {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.title-kanji {
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(240, 192, 64, 0.4));
+    font-size: 5rem;
+    letter-spacing: 0.15em;
+}
+
+.title-quest {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    letter-spacing: 0.3em;
+}
+
+.title-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-top: 12px;
+    animation: fadeIn 1s ease 0.5s both;
+}
+
+/* メニュー */
+.home-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+    animation: slideUp 0.8s ease 0.3s both;
+}
+
+.home-footer {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    animation: fadeIn 1s ease 1s both;
+}
+
+/* 学年選択 */
+.grade-container {
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.grade-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 20px 12px;
+    background: var(--bg-card);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.grade-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.grade-btn:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+}
+
+.grade-num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.grade-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.grade-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.grade-stars {
+    font-size: 0.6rem;
+    margin-top: 4px;
+}
+
+/* 学習記録 */
+.records-container {
+    max-width: 700px;
+    width: 100%;
+    padding: 20px;
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
+.records-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn.active {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    font-weight: 700;
+    border-color: var(--accent-gold);
+}
+
+.records-summary {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.kanji-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 8px;
+}
+
+.kanji-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    font-size: 1.3rem;
+    transition: all var(--transition-fast);
+    cursor: default;
+    position: relative;
+}
+
+.kanji-cell.mastered {
+    border-color: var(--accent-green);
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.kanji-cell.learning {
+    border-color: var(--accent-orange);
+    background: rgba(249, 115, 22, 0.1);
+}
+
+.kanji-cell.unseen {
+    color: var(--text-muted);
+}
+
+.kanji-cell-rate {
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ハイスコア */
+.highscore-container {
+    max-width: 500px;
+    width: 100%;
+    padding: 20px;
+}
+
+.highscore-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.hs-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.hs-entry:nth-child(1) {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.08);
+}
+
+.hs-entry:nth-child(2) {
+    border-color: #c0c0c0;
+    background: rgba(192, 192, 192, 0.05);
+}
+
+.hs-entry:nth-child(3) {
+    border-color: #cd7f32;
+    background: rgba(205, 127, 50, 0.05);
+}
+
+.hs-rank {
+    font-size: 1.4rem;
+    font-weight: 900;
+    min-width: 36px;
+    text-align: center;
+}
+
+.hs-entry:nth-child(1) .hs-rank {
+    color: #ffd700;
+}
+
+.hs-entry:nth-child(2) .hs-rank {
+    color: #c0c0c0;
+}
+
+.hs-entry:nth-child(3) .hs-rank {
+    color: #cd7f32;
+}
+
+.hs-info {
+    flex: 1;
+}
+
+.hs-grade {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.hs-score {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+}

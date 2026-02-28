@@ -1,0 +1,258 @@
+/* ==========================================
+   漢字クエスト - カードUI
+   ========================================== */
+
+.card {
+    width: 110px;
+    min-width: 110px;
+    height: 150px;
+    border-radius: var(--radius-md);
+    padding: 8px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-16px) scale(1.06);
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+}
+
+.card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+
+.card.disabled:hover {
+    transform: none;
+}
+
+.card.played {
+    animation: cardPlay 0.4s ease forwards;
+}
+
+@keyframes cardPlay {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1) translateY(-20px);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* カードタイプ色 */
+.card.attack {
+    background: var(--grad-card-attack);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.card.attack:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-red);
+}
+
+.card.defense {
+    background: var(--grad-card-defense);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.card.defense:hover {
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+}
+
+.card.skill {
+    background: var(--grad-card-skill);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.card.skill:hover {
+    border-color: var(--accent-green);
+    box-shadow: var(--shadow-lg), 0 0 20px rgba(34, 197, 94, 0.3);
+}
+
+.card.power {
+    background: var(--grad-card-power);
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.card.power:hover {
+    border-color: var(--accent-purple);
+    box-shadow: var(--shadow-lg), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* カード内部要素 */
+.card-cost {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ffd970, #c08020);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #1a0e00;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 8px rgba(240, 192, 64, 0.3);
+    z-index: 2;
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin: 4px 0 2px;
+}
+
+.card-name {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.card-desc {
+    font-size: 0.5rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.3;
+    flex: 1;
+}
+
+.card-level {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 0.55rem;
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+/* 報酬画面カード */
+.reward-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 24px 0;
+}
+
+.reward-card {
+    width: 150px;
+    min-height: 200px;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.reward-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.reward-card.attack {
+    background: var(--grad-card-attack);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.reward-card.defense {
+    background: var(--grad-card-defense);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.reward-card.skill {
+    background: var(--grad-card-skill);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.reward-card.power {
+    background: var(--grad-card-power);
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.reward-card:hover.attack {
+    border-color: var(--accent-red);
+}
+
+.reward-card:hover.defense {
+    border-color: var(--accent-blue);
+}
+
+.reward-card:hover.skill {
+    border-color: var(--accent-green);
+}
+
+.reward-card:hover.power {
+    border-color: var(--accent-purple);
+}
+
+.reward-card .card-icon {
+    font-size: 2.5rem;
+    margin: 8px 0;
+}
+
+.reward-card .card-name {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.reward-card .card-desc {
+    font-size: 0.7rem;
+}
+
+.reward-card .card-cost {
+    top: -6px;
+    left: -6px;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+}
+
+.reward-title {
+    margin-bottom: 8px;
+}
+
+.skip-btn {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+    padding: 10px 24px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.skip-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-gold);
+}

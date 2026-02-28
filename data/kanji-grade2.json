@@ -1,0 +1,1244 @@
+[
+    {
+        "kanji": "引",
+        "readings": {
+            "onyomi": [
+                "イン"
+            ],
+            "kunyomi": [
+                "ひ-く",
+                "ひ-ける"
+            ]
+        },
+        "strokes": 4,
+        "radical": "弓",
+        "radical_name": "ゆみ",
+        "examples": [
+            "引く",
+            "引力",
+            "引っこし"
+        ],
+        "example_readings": [
+            "ひく",
+            "いんりょく",
+            "ひっこし"
+        ]
+    },
+    {
+        "kanji": "雲",
+        "readings": {
+            "onyomi": [
+                "ウン"
+            ],
+            "kunyomi": [
+                "くも"
+            ]
+        },
+        "strokes": 12,
+        "radical": "雨",
+        "radical_name": "あめ",
+        "examples": [
+            "雲の上",
+            "入道雲",
+            "雲海"
+        ],
+        "example_readings": [
+            "くものうえ",
+            "にゅうどうぐも",
+            "うんかい"
+        ]
+    },
+    {
+        "kanji": "園",
+        "readings": {
+            "onyomi": [
+                "エン"
+            ],
+            "kunyomi": [
+                "その"
+            ]
+        },
+        "strokes": 13,
+        "radical": "囗",
+        "radical_name": "くにがまえ",
+        "examples": [
+            "公園",
+            "動物園",
+            "花園"
+        ],
+        "example_readings": [
+            "こうえん",
+            "どうぶつえん",
+            "はなぞの"
+        ]
+    },
+    {
+        "kanji": "遠",
+        "readings": {
+            "onyomi": [
+                "エン",
+                "オン"
+            ],
+            "kunyomi": [
+                "とお-い"
+            ]
+        },
+        "strokes": 13,
+        "radical": "辶",
+        "radical_name": "しんにょう",
+        "examples": [
+            "遠い",
+            "遠足",
+            "遠く"
+        ],
+        "example_readings": [
+            "とおい",
+            "えんそく",
+            "とおく"
+        ]
+    },
+    {
+        "kanji": "何",
+        "readings": {
+            "onyomi": [
+                "カ"
+            ],
+            "kunyomi": [
+                "なに",
+                "なん"
+            ]
+        },
+        "strokes": 7,
+        "radical": "亻",
+        "radical_name": "にんべん",
+        "examples": [
+            "何人",
+            "何月",
+            "何回"
+        ],
+        "example_readings": [
+            "なんにん",
+            "なんがつ",
+            "なんかい"
+        ]
+    },
+    {
+        "kanji": "科",
+        "readings": {
+            "onyomi": [
+                "カ"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 9,
+        "radical": "禾",
+        "radical_name": "のぎ",
+        "examples": [
+            "科目",
+            "理科",
+            "歯科"
+        ],
+        "example_readings": [
+            "かもく",
+            "りか",
+            "しか"
+        ]
+    },
+    {
+        "kanji": "夏",
+        "readings": {
+            "onyomi": [
+                "カ",
+                "ゲ"
+            ],
+            "kunyomi": [
+                "なつ"
+            ]
+        },
+        "strokes": 10,
+        "radical": "夊",
+        "radical_name": "すいにょう",
+        "examples": [
+            "夏休み",
+            "夏まつり",
+            "真夏"
+        ],
+        "example_readings": [
+            "なつやすみ",
+            "なつまつり",
+            "まなつ"
+        ]
+    },
+    {
+        "kanji": "家",
+        "readings": {
+            "onyomi": [
+                "カ",
+                "ケ"
+            ],
+            "kunyomi": [
+                "いえ",
+                "や"
+            ]
+        },
+        "strokes": 10,
+        "radical": "宀",
+        "radical_name": "うかんむり",
+        "examples": [
+            "家の中",
+            "家ぞく",
+            "作家"
+        ],
+        "example_readings": [
+            "いえのなか",
+            "かぞく",
+            "さっか"
+        ]
+    },
+    {
+        "kanji": "歌",
+        "readings": {
+            "onyomi": [
+                "カ"
+            ],
+            "kunyomi": [
+                "うた",
+                "うた-う"
+            ]
+        },
+        "strokes": 14,
+        "radical": "欠",
+        "radical_name": "あくび",
+        "examples": [
+            "歌う",
+            "歌手",
+            "国歌"
+        ],
+        "example_readings": [
+            "うたう",
+            "かしゅ",
+            "こっか"
+        ]
+    },
+    {
+        "kanji": "画",
+        "readings": {
+            "onyomi": [
+                "ガ",
+                "カク"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 8,
+        "radical": "田",
+        "radical_name": "た",
+        "examples": [
+            "画用紙",
+            "画家",
+            "計画"
+        ],
+        "example_readings": [
+            "がようし",
+            "がか",
+            "けいかく"
+        ]
+    },
+    {
+        "kanji": "回",
+        "readings": {
+            "onyomi": [
+                "カイ",
+                "エ"
+            ],
+            "kunyomi": [
+                "まわ-る",
+                "まわ-す"
+            ]
+        },
+        "strokes": 6,
+        "radical": "囗",
+        "radical_name": "くにがまえ",
+        "examples": [
+            "一回",
+            "回る",
+            "回す"
+        ],
+        "example_readings": [
+            "いっかい",
+            "まわる",
+            "まわす"
+        ]
+    },
+    {
+        "kanji": "会",
+        "readings": {
+            "onyomi": [
+                "カイ",
+                "エ"
+            ],
+            "kunyomi": [
+                "あ-う"
+            ]
+        },
+        "strokes": 6,
+        "radical": "人",
+        "radical_name": "ひと",
+        "examples": [
+            "会う",
+            "社会",
+            "大会"
+        ],
+        "example_readings": [
+            "あう",
+            "しゃかい",
+            "たいかい"
+        ]
+    },
+    {
+        "kanji": "海",
+        "readings": {
+            "onyomi": [
+                "カイ"
+            ],
+            "kunyomi": [
+                "うみ"
+            ]
+        },
+        "strokes": 9,
+        "radical": "氵",
+        "radical_name": "さんずい",
+        "examples": [
+            "海の中",
+            "海水",
+            "海外"
+        ],
+        "example_readings": [
+            "うみのなか",
+            "かいすい",
+            "かいがい"
+        ]
+    },
+    {
+        "kanji": "角",
+        "readings": {
+            "onyomi": [
+                "カク"
+            ],
+            "kunyomi": [
+                "かど",
+                "つの"
+            ]
+        },
+        "strokes": 7,
+        "radical": "角",
+        "radical_name": "つの",
+        "examples": [
+            "三角",
+            "角ばる",
+            "角度"
+        ],
+        "example_readings": [
+            "さんかく",
+            "かどばる",
+            "かくど"
+        ]
+    },
+    {
+        "kanji": "活",
+        "readings": {
+            "onyomi": [
+                "カツ"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 9,
+        "radical": "氵",
+        "radical_name": "さんずい",
+        "examples": [
+            "生活",
+            "活やく",
+            "活気"
+        ],
+        "example_readings": [
+            "せいかつ",
+            "かつやく",
+            "かっき"
+        ]
+    },
+    {
+        "kanji": "間",
+        "readings": {
+            "onyomi": [
+                "カン",
+                "ケン"
+            ],
+            "kunyomi": [
+                "あいだ",
+                "ま"
+            ]
+        },
+        "strokes": 12,
+        "radical": "門",
+        "radical_name": "もん",
+        "examples": [
+            "時間",
+            "人間",
+            "間に合う"
+        ],
+        "example_readings": [
+            "じかん",
+            "にんげん",
+            "まにあう"
+        ]
+    },
+    {
+        "kanji": "丸",
+        "readings": {
+            "onyomi": [
+                "ガン"
+            ],
+            "kunyomi": [
+                "まる",
+                "まる-い",
+                "まる-める"
+            ]
+        },
+        "strokes": 3,
+        "radical": "丶",
+        "radical_name": "てん",
+        "examples": [
+            "丸い",
+            "丸める",
+            "日の丸"
+        ],
+        "example_readings": [
+            "まるい",
+            "まるめる",
+            "ひのまる"
+        ]
+    },
+    {
+        "kanji": "岩",
+        "readings": {
+            "onyomi": [
+                "ガン"
+            ],
+            "kunyomi": [
+                "いわ"
+            ]
+        },
+        "strokes": 8,
+        "radical": "山",
+        "radical_name": "やま",
+        "examples": [
+            "大岩",
+            "岩山",
+            "岩石"
+        ],
+        "example_readings": [
+            "おおいわ",
+            "いわやま",
+            "がんせき"
+        ]
+    },
+    {
+        "kanji": "顔",
+        "readings": {
+            "onyomi": [
+                "ガン"
+            ],
+            "kunyomi": [
+                "かお"
+            ]
+        },
+        "strokes": 18,
+        "radical": "頁",
+        "radical_name": "おおがい",
+        "examples": [
+            "顔色",
+            "笑顔",
+            "顔つき"
+        ],
+        "example_readings": [
+            "かおいろ",
+            "えがお",
+            "かおつき"
+        ]
+    },
+    {
+        "kanji": "記",
+        "readings": {
+            "onyomi": [
+                "キ"
+            ],
+            "kunyomi": [
+                "しる-す"
+            ]
+        },
+        "strokes": 10,
+        "radical": "言",
+        "radical_name": "ごんべん",
+        "examples": [
+            "日記",
+            "記ろく",
+            "記者"
+        ],
+        "example_readings": [
+            "にっき",
+            "きろく",
+            "きしゃ"
+        ]
+    },
+    {
+        "kanji": "帰",
+        "readings": {
+            "onyomi": [
+                "キ"
+            ],
+            "kunyomi": [
+                "かえ-る",
+                "かえ-す"
+            ]
+        },
+        "strokes": 10,
+        "radical": "巾",
+        "radical_name": "はば",
+        "examples": [
+            "帰る",
+            "帰り道",
+            "帰国"
+        ],
+        "example_readings": [
+            "かえる",
+            "かえりみち",
+            "きこく"
+        ]
+    },
+    {
+        "kanji": "弓",
+        "readings": {
+            "onyomi": [
+                "キュウ"
+            ],
+            "kunyomi": [
+                "ゆみ"
+            ]
+        },
+        "strokes": 3,
+        "radical": "弓",
+        "radical_name": "ゆみ",
+        "examples": [
+            "弓矢",
+            "弓道",
+            "弓なり"
+        ],
+        "example_readings": [
+            "ゆみや",
+            "きゅうどう",
+            "ゆみなり"
+        ]
+    },
+    {
+        "kanji": "牛",
+        "readings": {
+            "onyomi": [
+                "ギュウ"
+            ],
+            "kunyomi": [
+                "うし"
+            ]
+        },
+        "strokes": 4,
+        "radical": "牛",
+        "radical_name": "うし",
+        "examples": [
+            "牛にゅう",
+            "子牛",
+            "牛肉"
+        ],
+        "example_readings": [
+            "ぎゅうにゅう",
+            "こうし",
+            "ぎゅうにく"
+        ]
+    },
+    {
+        "kanji": "魚",
+        "readings": {
+            "onyomi": [
+                "ギョ"
+            ],
+            "kunyomi": [
+                "うお",
+                "さかな"
+            ]
+        },
+        "strokes": 11,
+        "radical": "魚",
+        "radical_name": "うお",
+        "examples": [
+            "金魚",
+            "魚つり",
+            "焼き魚"
+        ],
+        "example_readings": [
+            "きんぎょ",
+            "さかなつり",
+            "やきざかな"
+        ]
+    },
+    {
+        "kanji": "京",
+        "readings": {
+            "onyomi": [
+                "キョウ",
+                "ケイ"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 8,
+        "radical": "亠",
+        "radical_name": "なべぶた",
+        "examples": [
+            "東京",
+            "京と",
+            "京都"
+        ],
+        "example_readings": [
+            "とうきょう",
+            "きょうと",
+            "きょうと"
+        ]
+    },
+    {
+        "kanji": "強",
+        "readings": {
+            "onyomi": [
+                "キョウ",
+                "ゴウ"
+            ],
+            "kunyomi": [
+                "つよ-い",
+                "つよ-まる",
+                "し-いる"
+            ]
+        },
+        "strokes": 11,
+        "radical": "弓",
+        "radical_name": "ゆみ",
+        "examples": [
+            "強い",
+            "勉強",
+            "強力"
+        ],
+        "example_readings": [
+            "つよい",
+            "べんきょう",
+            "きょうりょく"
+        ]
+    },
+    {
+        "kanji": "教",
+        "readings": {
+            "onyomi": [
+                "キョウ"
+            ],
+            "kunyomi": [
+                "おし-える",
+                "おそ-わる"
+            ]
+        },
+        "strokes": 11,
+        "radical": "攵",
+        "radical_name": "のぶん",
+        "examples": [
+            "教える",
+            "教室",
+            "教科書"
+        ],
+        "example_readings": [
+            "おしえる",
+            "きょうしつ",
+            "きょうかしょ"
+        ]
+    },
+    {
+        "kanji": "近",
+        "readings": {
+            "onyomi": [
+                "キン",
+                "コン"
+            ],
+            "kunyomi": [
+                "ちか-い"
+            ]
+        },
+        "strokes": 7,
+        "radical": "辶",
+        "radical_name": "しんにょう",
+        "examples": [
+            "近い",
+            "近く",
+            "近所"
+        ],
+        "example_readings": [
+            "ちかい",
+            "ちかく",
+            "きんじょ"
+        ]
+    },
+    {
+        "kanji": "兄",
+        "readings": {
+            "onyomi": [
+                "ケイ",
+                "キョウ"
+            ],
+            "kunyomi": [
+                "あに"
+            ]
+        },
+        "strokes": 5,
+        "radical": "儿",
+        "radical_name": "ひとあし",
+        "examples": [
+            "お兄さん",
+            "兄弟",
+            "兄妹"
+        ],
+        "example_readings": [
+            "おにいさん",
+            "きょうだい",
+            "きょうだい"
+        ]
+    },
+    {
+        "kanji": "形",
+        "readings": {
+            "onyomi": [
+                "ケイ",
+                "ギョウ"
+            ],
+            "kunyomi": [
+                "かたち",
+                "かた"
+            ]
+        },
+        "strokes": 7,
+        "radical": "彡",
+        "radical_name": "さんづくり",
+        "examples": [
+            "人形",
+            "形",
+            "三角形"
+        ],
+        "example_readings": [
+            "にんぎょう",
+            "かたち",
+            "さんかくけい"
+        ]
+    },
+    {
+        "kanji": "計",
+        "readings": {
+            "onyomi": [
+                "ケイ"
+            ],
+            "kunyomi": [
+                "はか-る",
+                "はか-らう"
+            ]
+        },
+        "strokes": 9,
+        "radical": "言",
+        "radical_name": "ごんべん",
+        "examples": [
+            "時計",
+            "計算",
+            "計画"
+        ],
+        "example_readings": [
+            "とけい",
+            "けいさん",
+            "けいかく"
+        ]
+    },
+    {
+        "kanji": "元",
+        "readings": {
+            "onyomi": [
+                "ゲン",
+                "ガン"
+            ],
+            "kunyomi": [
+                "もと"
+            ]
+        },
+        "strokes": 4,
+        "radical": "儿",
+        "radical_name": "ひとあし",
+        "examples": [
+            "元気",
+            "元日",
+            "地元"
+        ],
+        "example_readings": [
+            "げんき",
+            "がんじつ",
+            "じもと"
+        ]
+    },
+    {
+        "kanji": "言",
+        "readings": {
+            "onyomi": [
+                "ゲン",
+                "ゴン"
+            ],
+            "kunyomi": [
+                "い-う",
+                "こと"
+            ]
+        },
+        "strokes": 7,
+        "radical": "言",
+        "radical_name": "げん",
+        "examples": [
+            "言う",
+            "言葉",
+            "方言"
+        ],
+        "example_readings": [
+            "いう",
+            "ことば",
+            "ほうげん"
+        ]
+    },
+    {
+        "kanji": "原",
+        "readings": {
+            "onyomi": [
+                "ゲン"
+            ],
+            "kunyomi": [
+                "はら"
+            ]
+        },
+        "strokes": 10,
+        "radical": "厂",
+        "radical_name": "がんだれ",
+        "examples": [
+            "草原",
+            "原っぱ",
+            "原因"
+        ],
+        "example_readings": [
+            "そうげん",
+            "はらっぱ",
+            "げんいん"
+        ]
+    },
+    {
+        "kanji": "戸",
+        "readings": {
+            "onyomi": [
+                "コ"
+            ],
+            "kunyomi": [
+                "と"
+            ]
+        },
+        "strokes": 4,
+        "radical": "戸",
+        "radical_name": "と",
+        "examples": [
+            "戸だな",
+            "雨戸",
+            "戸口"
+        ],
+        "example_readings": [
+            "とだな",
+            "あまど",
+            "とぐち"
+        ]
+    },
+    {
+        "kanji": "古",
+        "readings": {
+            "onyomi": [
+                "コ"
+            ],
+            "kunyomi": [
+                "ふる-い",
+                "ふる-す"
+            ]
+        },
+        "strokes": 5,
+        "radical": "口",
+        "radical_name": "くち",
+        "examples": [
+            "古い",
+            "中古",
+            "古本"
+        ],
+        "example_readings": [
+            "ふるい",
+            "ちゅうこ",
+            "ふるほん"
+        ]
+    },
+    {
+        "kanji": "午",
+        "readings": {
+            "onyomi": [
+                "ゴ"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 4,
+        "radical": "十",
+        "radical_name": "じゅう",
+        "examples": [
+            "午前",
+            "午後",
+            "正午"
+        ],
+        "example_readings": [
+            "ごぜん",
+            "ごご",
+            "しょうご"
+        ]
+    },
+    {
+        "kanji": "後",
+        "readings": {
+            "onyomi": [
+                "ゴ",
+                "コウ"
+            ],
+            "kunyomi": [
+                "のち",
+                "うし-ろ",
+                "あと",
+                "おく-れる"
+            ]
+        },
+        "strokes": 9,
+        "radical": "彳",
+        "radical_name": "ぎょうにんべん",
+        "examples": [
+            "午後",
+            "後ろ",
+            "最後"
+        ],
+        "example_readings": [
+            "ごご",
+            "うしろ",
+            "さいご"
+        ]
+    },
+    {
+        "kanji": "語",
+        "readings": {
+            "onyomi": [
+                "ゴ"
+            ],
+            "kunyomi": [
+                "かた-る",
+                "かた-らう"
+            ]
+        },
+        "strokes": 14,
+        "radical": "言",
+        "radical_name": "ごんべん",
+        "examples": [
+            "日本語",
+            "国語",
+            "語る"
+        ],
+        "example_readings": [
+            "にほんご",
+            "こくご",
+            "かたる"
+        ]
+    },
+    {
+        "kanji": "工",
+        "readings": {
+            "onyomi": [
+                "コウ",
+                "ク"
+            ],
+            "kunyomi": []
+        },
+        "strokes": 3,
+        "radical": "工",
+        "radical_name": "たくみ",
+        "examples": [
+            "工作",
+            "工場",
+            "人工"
+        ],
+        "example_readings": [
+            "こうさく",
+            "こうじょう",
+            "じんこう"
+        ]
+    },
+    {
+        "kanji": "公",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "おおやけ"
+            ]
+        },
+        "strokes": 4,
+        "radical": "八",
+        "radical_name": "はち",
+        "examples": [
+            "公園",
+            "公平",
+            "公立"
+        ],
+        "example_readings": [
+            "こうえん",
+            "こうへい",
+            "こうりつ"
+        ]
+    },
+    {
+        "kanji": "広",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "ひろ-い",
+                "ひろ-まる",
+                "ひろ-げる"
+            ]
+        },
+        "strokes": 5,
+        "radical": "广",
+        "radical_name": "まだれ",
+        "examples": [
+            "広い",
+            "広場",
+            "広がる"
+        ],
+        "example_readings": [
+            "ひろい",
+            "ひろば",
+            "ひろがる"
+        ]
+    },
+    {
+        "kanji": "交",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "まじ-わる",
+                "ま-ぜる",
+                "か-わす"
+            ]
+        },
+        "strokes": 6,
+        "radical": "亠",
+        "radical_name": "なべぶた",
+        "examples": [
+            "交通",
+            "交番",
+            "交ざる"
+        ],
+        "example_readings": [
+            "こうつう",
+            "こうばん",
+            "まざる"
+        ]
+    },
+    {
+        "kanji": "光",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "ひか-る",
+                "ひかり"
+            ]
+        },
+        "strokes": 6,
+        "radical": "儿",
+        "radical_name": "ひとあし",
+        "examples": [
+            "光る",
+            "日光",
+            "光線"
+        ],
+        "example_readings": [
+            "ひかる",
+            "にっこう",
+            "こうせん"
+        ]
+    },
+    {
+        "kanji": "考",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "かんが-える"
+            ]
+        },
+        "strokes": 6,
+        "radical": "耂",
+        "radical_name": "おいかんむり",
+        "examples": [
+            "考える",
+            "思考",
+            "参考"
+        ],
+        "example_readings": [
+            "かんがえる",
+            "しこう",
+            "さんこう"
+        ]
+    },
+    {
+        "kanji": "行",
+        "readings": {
+            "onyomi": [
+                "コウ",
+                "ギョウ",
+                "アン"
+            ],
+            "kunyomi": [
+                "い-く",
+                "ゆ-く",
+                "おこな-う"
+            ]
+        },
+        "strokes": 6,
+        "radical": "行",
+        "radical_name": "ぎょうがまえ",
+        "examples": [
+            "行く",
+            "銀行",
+            "旅行"
+        ],
+        "example_readings": [
+            "いく",
+            "ぎんこう",
+            "りょこう"
+        ]
+    },
+    {
+        "kanji": "高",
+        "readings": {
+            "onyomi": [
+                "コウ"
+            ],
+            "kunyomi": [
+                "たか-い",
+                "たか-まる",
+                "たか"
+            ]
+        },
+        "strokes": 10,
+        "radical": "高",
+        "radical_name": "たかい",
+        "examples": [
+            "高い",
+            "高校",
+            "最高"
+        ],
+        "example_readings": [
+            "たかい",
+            "こうこう",
+            "さいこう"
+        ]
+    },
+    {
+        "kanji": "黄",
+        "readings": {
+            "onyomi": [
+                "コウ",
+                "オウ"
+            ],
+            "kunyomi": [
+                "き",
+                "こ"
+            ]
+        },
+        "strokes": 11,
+        "radical": "黄",
+        "radical_name": "き",
+        "examples": [
+            "黄色",
+            "黄金",
+            "黄葉"
+        ],
+        "example_readings": [
+            "きいろ",
+            "おうごん",
+            "こうよう"
+        ]
+    },
+    {
+        "kanji": "合",
+        "readings": {
+            "onyomi": [
+                "ゴウ",
+                "ガッ",
+                "カッ"
+            ],
+            "kunyomi": [
+                "あ-う",
+                "あ-わせる"
+            ]
+        },
+        "strokes": 6,
+        "radical": "口",
+        "radical_name": "くち",
+        "examples": [
+            "合う",
+            "合計",
+            "組み合わせ"
+        ],
+        "example_readings": [
+            "あう",
+            "ごうけい",
+            "くみあわせ"
+        ]
+    },
+    {
+        "kanji": "谷",
+        "readings": {
+            "onyomi": [
+                "コク"
+            ],
+            "kunyomi": [
+                "たに"
+            ]
+        },
+        "strokes": 7,
+        "radical": "谷",
+        "radical_name": "たに",
+        "examples": [
+            "谷川",
+            "谷間",
+            "谷底"
+        ],
+        "example_readings": [
+            "たにがわ",
+            "たにま",
+            "たにぞこ"
+        ]
+    }
+]

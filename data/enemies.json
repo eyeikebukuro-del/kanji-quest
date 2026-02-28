@@ -1,0 +1,349 @@
+{
+    "enemies": {
+        "floor1": [
+            {
+                "id": "mozou_youkai",
+                "name": "もぞう妖怪",
+                "hp": 25,
+                "maxHp": 25,
+                "image": "mozou.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 5,
+                        "weight": 60
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 3,
+                        "hits": 2,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 4,
+                        "weight": 20
+                    }
+                ]
+            },
+            {
+                "id": "ink_kozou",
+                "name": "インク小僧",
+                "hp": 20,
+                "maxHp": 20,
+                "image": "ink.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 3,
+                        "hits": 2,
+                        "weight": 50
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 6,
+                        "weight": 30
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 2,
+                        "weight": 20
+                    }
+                ]
+            },
+            {
+                "id": "eraser_ghost",
+                "name": "消しゴムおばけ",
+                "hp": 30,
+                "maxHp": 30,
+                "image": "eraser.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 6,
+                        "weight": 40
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 4,
+                        "weight": 30
+                    },
+                    {
+                        "type": "debuff",
+                        "effect": "discard",
+                        "value": 1,
+                        "weight": 30
+                    }
+                ]
+            }
+        ],
+        "floor2": [
+            {
+                "id": "brush_spirit",
+                "name": "筆の精霊",
+                "hp": 60,
+                "maxHp": 60,
+                "image": "brush.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 10,
+                        "weight": 35
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 7,
+                        "weight": 25
+                    },
+                    {
+                        "type": "defend",
+                        "block": 8,
+                        "weight": 20
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 3,
+                        "weight": 20
+                    }
+                ]
+            },
+            {
+                "id": "ink_dragon",
+                "name": "墨汁ドラゴン",
+                "hp": 70,
+                "maxHp": 70,
+                "image": "dragon.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 12,
+                        "weight": 30
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 6,
+                        "hits": 2,
+                        "weight": 25
+                    },
+                    {
+                        "type": "debuff",
+                        "effect": "poison",
+                        "value": 3,
+                        "weight": 25
+                    },
+                    {
+                        "type": "defend",
+                        "block": 6,
+                        "weight": 20
+                    }
+                ]
+            }
+        ],
+        "floor3": [
+            {
+                "id": "kanji_guardian",
+                "name": "漢字の守護者",
+                "hp": 100,
+                "maxHp": 100,
+                "image": "guardian.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 14,
+                        "weight": 25
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 8,
+                        "hits": 2,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 12,
+                        "weight": 20
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 4,
+                        "weight": 15
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 20,
+                        "weight": 10
+                    },
+                    {
+                        "type": "heal",
+                        "value": 10,
+                        "weight": 10
+                    }
+                ]
+            },
+            {
+                "id": "ancient_book_king",
+                "name": "古代の書物王",
+                "hp": 120,
+                "maxHp": 120,
+                "image": "bookking.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 10,
+                        "hits": 2,
+                        "weight": 25
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 18,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 15,
+                        "weight": 15
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 5,
+                        "weight": 15
+                    },
+                    {
+                        "type": "heal",
+                        "value": 15,
+                        "weight": 10
+                    },
+                    {
+                        "type": "debuff",
+                        "effect": "discard",
+                        "value": 2,
+                        "weight": 15
+                    }
+                ]
+            }
+        ]
+    },
+    "elite": {
+        "act1": [
+            {
+                "id": "brush_assassin",
+                "name": "筆の刺客",
+                "hp": 45,
+                "maxHp": 45,
+                "image": "elite_brush.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 8,
+                        "weight": 35
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 5,
+                        "hits": 2,
+                        "weight": 25
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 3,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 6,
+                        "weight": 20
+                    }
+                ]
+            }
+        ],
+        "act2": [
+            {
+                "id": "ink_serpent",
+                "name": "墨汁の大蛇",
+                "hp": 75,
+                "maxHp": 75,
+                "image": "elite_serpent.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 11,
+                        "weight": 30
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 6,
+                        "hits": 3,
+                        "weight": 20
+                    },
+                    {
+                        "type": "debuff",
+                        "effect": "poison",
+                        "value": 4,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 10,
+                        "weight": 15
+                    },
+                    {
+                        "type": "heal",
+                        "value": 8,
+                        "weight": 15
+                    }
+                ]
+            }
+        ],
+        "act3": [
+            {
+                "id": "kanji_sentinel",
+                "name": "漢字の番人",
+                "hp": 95,
+                "maxHp": 95,
+                "image": "elite_sentinel.png",
+                "patterns": [
+                    {
+                        "type": "attack",
+                        "damage": 15,
+                        "weight": 25
+                    },
+                    {
+                        "type": "attack",
+                        "damage": 8,
+                        "hits": 2,
+                        "weight": 20
+                    },
+                    {
+                        "type": "buff",
+                        "effect": "strength",
+                        "value": 4,
+                        "weight": 20
+                    },
+                    {
+                        "type": "defend",
+                        "block": 14,
+                        "weight": 20
+                    },
+                    {
+                        "type": "heal",
+                        "value": 12,
+                        "weight": 15
+                    }
+                ]
+            }
+        ]
+    },
+    "gradeMultiplier": {
+        "1": 1.0,
+        "2": 1.15,
+        "3": 1.3,
+        "4": 1.5,
+        "5": 1.7,
+        "6": 2.0
+    }
+}

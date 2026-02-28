@@ -1,0 +1,195 @@
+{
+    "events": [
+        {
+            "id": "mysterious_merchant",
+            "title": "ふしぎな行商人",
+            "description": "和服の老人が道端に座っている。「漢字の力を分けてやろうか？」",
+            "icon": "🧓",
+            "choices": [
+                {
+                    "text": "「お願いします！」",
+                    "effect": {
+                        "type": "heal",
+                        "value": 15
+                    },
+                    "result": "HPが15回復した！"
+                },
+                {
+                    "text": "「カードをください」",
+                    "effect": {
+                        "type": "addRandomCard"
+                    },
+                    "result": "ランダムなカードを1枚もらった！"
+                },
+                {
+                    "text": "「けっこうです」",
+                    "effect": {
+                        "type": "none"
+                    },
+                    "result": "立ち去った…"
+                }
+            ]
+        },
+        {
+            "id": "kanji_spring",
+            "title": "漢字の泉",
+            "description": "光る漢字が浮かぶ神秘的な泉を見つけた。泉の水を飲む？",
+            "icon": "⛲",
+            "choices": [
+                {
+                    "text": "飲む（HP全回復、攻撃力-1）",
+                    "effect": {
+                        "type": "fullHeal",
+                        "penalty": {
+                            "type": "attackDown",
+                            "value": 1
+                        }
+                    },
+                    "result": "HPが全回復した！しかし攻撃力が1下がった…"
+                },
+                {
+                    "text": "手を洗う（HP5回復）",
+                    "effect": {
+                        "type": "heal",
+                        "value": 5
+                    },
+                    "result": "HPが5回復した。"
+                },
+                {
+                    "text": "素通りする",
+                    "effect": {
+                        "type": "none"
+                    },
+                    "result": "何もせず通り過ぎた。"
+                }
+            ]
+        },
+        {
+            "id": "abandoned_study",
+            "title": "捨てられた書斎",
+            "description": "壊れかけの書斎に古いカードが散乱している。探索する？",
+            "icon": "📚",
+            "choices": [
+                {
+                    "text": "カードを探す（デッキに2枚追加）",
+                    "effect": {
+                        "type": "addRandomCards",
+                        "count": 2
+                    },
+                    "result": "2枚のカードを見つけた！"
+                },
+                {
+                    "text": "不要なカードを捨てる",
+                    "effect": {
+                        "type": "removeCard"
+                    },
+                    "result": "デッキからカードを1枚取り除いた。"
+                },
+                {
+                    "text": "立ち去る",
+                    "effect": {
+                        "type": "none"
+                    },
+                    "result": "何もせず去った。"
+                }
+            ]
+        },
+        {
+            "id": "ghost_teacher",
+            "title": "漢字の先生の幽霊",
+            "description": "メガネをかけた幽霊が現れた！「漢字テストをするぞ～！」3問正解でご褒美がもらえるらしい。",
+            "icon": "👻",
+            "choices": [
+                {
+                    "text": "テストを受ける！",
+                    "effect": {
+                        "type": "kanjiQuiz",
+                        "questions": 3,
+                        "reward": {
+                            "type": "maxHpUp",
+                            "value": 5
+                        }
+                    },
+                    "result": "全問正解で最大HPが5アップ！"
+                },
+                {
+                    "text": "こわいから逃げる（HP-3）",
+                    "effect": {
+                        "type": "damage",
+                        "value": 3
+                    },
+                    "result": "逃げる途中で転んでHP3を失った！"
+                },
+                {
+                    "text": "おどかし返す",
+                    "effect": {
+                        "type": "gainGold",
+                        "value": 50
+                    },
+                    "result": "幽霊がびっくりして金メダルを落とした！スコア+50"
+                }
+            ]
+        },
+        {
+            "id": "ink_pool",
+            "title": "墨汁の池",
+            "description": "真っ黒な墨汁の池。中に何か光るものが見える…",
+            "icon": "🖤",
+            "choices": [
+                {
+                    "text": "飛び込む（HP-5、レリック獲得）",
+                    "effect": {
+                        "type": "damageAndRelic",
+                        "damage": 5
+                    },
+                    "result": "HPが5減ったが、池の底でレリックを見つけた！"
+                },
+                {
+                    "text": "棒で探る（安全にカード1枚）",
+                    "effect": {
+                        "type": "addRandomCard"
+                    },
+                    "result": "カードを1枚拾い上げた。"
+                },
+                {
+                    "text": "離れる",
+                    "effect": {
+                        "type": "none"
+                    },
+                    "result": "危ないのでやめた。"
+                }
+            ]
+        },
+        {
+            "id": "training_dummy",
+            "title": "練習用カカシ",
+            "description": "漢字が書かれたカカシを見つけた。練習できそうだ。",
+            "icon": "🎯",
+            "choices": [
+                {
+                    "text": "攻撃の練習（永久攻撃力+1）",
+                    "effect": {
+                        "type": "attackUp",
+                        "value": 1
+                    },
+                    "result": "攻撃力が永久に1アップした！"
+                },
+                {
+                    "text": "防御の練習（最大HP+3）",
+                    "effect": {
+                        "type": "maxHpUp",
+                        "value": 3
+                    },
+                    "result": "最大HPが3アップした！"
+                },
+                {
+                    "text": "無視する",
+                    "effect": {
+                        "type": "none"
+                    },
+                    "result": "素通りした。"
+                }
+            ]
+        }
+    ]
+}

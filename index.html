@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="漢字クエスト - スレイ・ザ・スパイア風の漢字学習ゲーム。小学1〜6年の漢字をカードバトルで楽しく学ぼう！">
+  <title>漢字クエスト ― カードバトルで漢字マスター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/battle.css">
+  <link rel="stylesheet" href="styles/cards.css">
+  <link rel="stylesheet" href="styles/modal.css">
+  <link rel="stylesheet" href="styles/results.css">
+  <link rel="stylesheet" href="styles/map.css">
+</head>
+
+<body>
+  <!-- ========== ホーム画面 ========== -->
+  <section id="screen-home" class="screen active">
+    <div class="home-container">
+      <div class="title-area">
+        <h1 class="game-title">
+          <span class="title-kanji">漢字</span>
+          <span class="title-quest">クエスト</span>
+        </h1>
+        <p class="title-subtitle">カードバトルで漢字マスター！</p>
+      </div>
+      <div class="home-menu">
+        <button id="btn-adventure" class="menu-btn menu-btn-primary">
+          <span class="btn-icon">⚔️</span>
+          <span class="btn-text">冒険にでる</span>
+        </button>
+        <button id="btn-records" class="menu-btn menu-btn-secondary">
+          <span class="btn-icon">📊</span>
+          <span class="btn-text">学習記録</span>
+        </button>
+        <button id="btn-highscore" class="menu-btn menu-btn-secondary">
+          <span class="btn-icon">🏆</span>
+          <span class="btn-text">ハイスコア</span>
+        </button>
+      </div>
+      <div class="home-footer">
+        <button id="btn-bgm" class="icon-btn" title="BGM ON/OFF">🔊</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 学年選択画面 ========== -->
+  <section id="screen-grade" class="screen">
+    <div class="grade-container">
+      <h2 class="screen-title">学年をえらぼう</h2>
+      <p class="screen-desc">漢字のむずかしさがかわるよ！</p>
+      <div class="grade-grid">
+        <button class="grade-btn" data-grade="1">
+          <span class="grade-num">1</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">80字</span>
+          <span class="grade-stars">⭐</span>
+        </button>
+        <button class="grade-btn" data-grade="2">
+          <span class="grade-num">2</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">160字</span>
+          <span class="grade-stars">⭐⭐</span>
+        </button>
+        <button class="grade-btn" data-grade="3">
+          <span class="grade-num">3</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">200字</span>
+          <span class="grade-stars">⭐⭐⭐</span>
+        </button>
+        <button class="grade-btn" data-grade="4">
+          <span class="grade-num">4</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">202字</span>
+          <span class="grade-stars">⭐⭐⭐⭐</span>
+        </button>
+        <button class="grade-btn" data-grade="5">
+          <span class="grade-num">5</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">193字</span>
+          <span class="grade-stars">⭐⭐⭐⭐⭐</span>
+        </button>
+        <button class="grade-btn" data-grade="6">
+          <span class="grade-num">6</span>
+          <span class="grade-label">年生</span>
+          <span class="grade-count">191字</span>
+          <span class="grade-stars">⭐⭐⭐⭐⭐⭐</span>
+        </button>
+      </div>
+      <button id="btn-back-home" class="back-btn">← もどる</button>
+    </div>
+  </section>
+
+  <!-- ========== ワールドマップ画面 ========== -->
+  <section id="screen-map" class="screen">
+    <div class="map-container">
+      <div class="map-header">
+        <div class="map-act-info">
+          <span class="act-badge" id="act-badge">Act 1</span>
+          <span class="act-name" id="act-name">漢字の森</span>
+        </div>
+        <div class="map-player-info">
+          <span class="map-hp">❤️ <span id="map-hp">50</span>/<span id="map-max-hp">50</span></span>
+          <span class="map-relics" id="map-relics"></span>
+        </div>
+      </div>
+      <div class="map-path" id="map-path">
+        <!-- JSで動的生成 -->
+      </div>
+      <div class="map-deck-info">
+        <span>📚 デッキ: <strong id="map-deck-count">10</strong>枚</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== バトル画面 ========== -->
+  <section id="screen-battle" class="screen">
+    <div class="battle-container">
+      <!-- 上部情報バー -->
+      <div class="battle-header">
+        <span id="floor-indicator" class="floor-badge">1面</span>
+        <span id="turn-indicator" class="turn-badge">ターン 1</span>
+      </div>
+
+      <!-- バトルフィールド -->
+      <div class="battle-field">
+        <!-- 自キャラ -->
+        <div class="character player-side">
+          <div class="character-sprite" id="player-sprite">
+            <div class="character-placeholder">🧙</div>
+          </div>
+          <div class="character-info">
+            <div class="hp-bar-container">
+              <div class="hp-bar" id="player-hp-bar"></div>
+              <span class="hp-text" id="player-hp-text">50/50</span>
+            </div>
+            <div class="block-display" id="player-block" style="display:none">
+              <span class="block-icon">🛡️</span>
+              <span class="block-value">0</span>
+            </div>
+          </div>
+          <div class="status-effects" id="player-statuses"></div>
+        </div>
+
+        <!-- 敵キャラ -->
+        <div class="character enemy-side">
+          <div class="enemy-intent" id="enemy-intent">
+            <span class="intent-icon">⚔️</span>
+            <span class="intent-value">5</span>
+          </div>
+          <div class="character-sprite" id="enemy-sprite">
+            <div class="character-placeholder">👹</div>
+          </div>
+          <div class="character-info">
+            <span class="enemy-name" id="enemy-name">もぞう妖怪</span>
+            <div class="hp-bar-container">
+              <div class="hp-bar enemy-hp" id="enemy-hp-bar"></div>
+              <span class="hp-text" id="enemy-hp-text">25/25</span>
+            </div>
+          </div>
+          <div class="status-effects" id="enemy-statuses"></div>
+        </div>
+      </div>
+
+      <!-- バトルログ -->
+      <div class="battle-log" id="battle-log">
+        <div class="log-content" id="log-content"></div>
+      </div>
+
+      <!-- 下部: エナジー＋カード -->
+      <div class="battle-bottom">
+        <div class="energy-display">
+          <div class="energy-orb" id="energy-orb">
+            <span class="energy-current" id="energy-current">3</span>
+            <span class="energy-sep">/</span>
+            <span class="energy-max" id="energy-max">3</span>
+          </div>
+          <span class="energy-label">エナジー</span>
+        </div>
+        <div class="hand-area">
+          <div class="card-hand" id="card-hand">
+            <!-- カードがJSで動的生成される -->
+          </div>
+        </div>
+        <button id="btn-end-turn" class="end-turn-btn">ターン終了</button>
+      </div>
+
+      <!-- デッキ/捨札カウンター -->
+      <div class="deck-info">
+        <div class="deck-counter" id="deck-counter" title="デッキ">
+          <span class="deck-icon">📚</span>
+          <span class="deck-count">10</span>
+        </div>
+        <div class="discard-counter" id="discard-counter" title="すて札">
+          <span class="discard-icon">🗑️</span>
+          <span class="discard-count">0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 漢字チャレンジモーダル ========== -->
+  <div id="challenge-modal" class="modal-overlay" style="display:none">
+    <div class="modal-content challenge-modal-content">
+      <div class="challenge-header">
+        <span class="challenge-type-badge" id="challenge-type-badge">よみがな</span>
+        <h3 class="challenge-title" id="challenge-title">この漢字の読みは？</h3>
+      </div>
+      <div class="challenge-kanji-display">
+        <span class="challenge-kanji" id="challenge-kanji">山</span>
+      </div>
+      <div class="challenge-context" id="challenge-context" style="display:none">
+        <span class="challenge-context-text" id="challenge-context-text"></span>
+      </div>
+      <!-- なぞり書きキャンバス -->
+      <canvas id="trace-canvas" class="trace-canvas" width="250" height="250" style="display:none"></canvas>
+      <!-- 選択肢 -->
+      <div class="challenge-choices" id="challenge-choices">
+        <!-- JSで動的生成 -->
+      </div>
+      <!-- 結果表示 -->
+      <div class="challenge-result" id="challenge-result" style="display:none">
+        <div class="result-icon" id="result-icon">⭕</div>
+        <div class="result-text" id="result-text">正解！</div>
+        <div class="result-detail" id="result-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== イベントモーダル ========== -->
+  <div id="event-modal" class="modal-overlay" style="display:none">
+    <div class="modal-content event-modal-content">
+      <div class="event-header">
+        <span class="event-icon" id="event-icon">❓</span>
+        <h3 class="event-title" id="event-title">ふしぎなイベント</h3>
+      </div>
+      <p class="event-description" id="event-description">イベントの説明</p>
+      <div class="event-choices" id="event-choices">
+        <!-- JSで動的生成 -->
+      </div>
+      <div class="event-result" id="event-result" style="display:none">
+        <p class="event-result-text" id="event-result-text"></p>
+        <button id="btn-event-continue" class="menu-btn menu-btn-primary">つづける</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 休憩モーダル ========== -->
+  <div id="rest-modal" class="modal-overlay" style="display:none">
+    <div class="modal-content rest-modal-content">
+      <h3 class="rest-title">🏕️ 休憩ポイント</h3>
+      <p class="rest-desc">ここで一息つこう。何をする？</p>
+      <div class="rest-choices">
+        <button id="btn-rest-heal" class="rest-btn rest-btn-heal">
+          <span class="rest-btn-icon">❤️</span>
+          <span class="rest-btn-label">休む</span>
+          <span class="rest-btn-detail">HPを30%回復</span>
+        </button>
+        <button id="btn-rest-upgrade" class="rest-btn rest-btn-upgrade">
+          <span class="rest-btn-icon">⚒️</span>
+          <span class="rest-btn-label">強化</span>
+          <span class="rest-btn-detail">カード1枚をレベルアップ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== カード強化モーダル ========== -->
+  <div id="upgrade-modal" class="modal-overlay" style="display:none">
+    <div class="modal-content upgrade-modal-content">
+      <h3 class="upgrade-title">⚒️ カードを強化</h3>
+      <p class="upgrade-desc">強化するカードを選ぼう</p>
+      <div class="upgrade-cards" id="upgrade-cards">
+        <!-- JSで動的生成 -->
+      </div>
+      <button id="btn-upgrade-cancel" class="back-btn">やめる</button>
+    </div>
+  </div>
+
+  <!-- ========== レリック取得モーダル ========== -->
+  <div id="relic-modal" class="modal-overlay" style="display:none">
+    <div class="modal-content relic-modal-content">
+      <h3 class="relic-title">✨ レリック取得！</h3>
+      <div class="relic-display" id="relic-display">
+        <span class="relic-big-icon" id="relic-big-icon">📿</span>
+        <span class="relic-name" id="relic-name">レリック名</span>
+        <p class="relic-desc" id="relic-desc">効果の説明</p>
+      </div>
+      <button id="btn-relic-continue" class="menu-btn menu-btn-primary">
+        <span class="btn-icon">✅</span>
+        <span class="btn-text">受け取る</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== カード報酬画面 ========== -->
+  <section id="screen-reward" class="screen">
+    <div class="reward-container">
+      <h2 class="screen-title reward-title">🎉 勝利！カードをえらぼう</h2>
+      <div class="reward-cards" id="reward-cards">
+        <!-- JSで動的生成 -->
+      </div>
+      <button id="btn-skip-reward" class="skip-btn">スキップ →</button>
+    </div>
+  </section>
+
+  <!-- ========== リザルト画面 ========== -->
+  <section id="screen-results" class="screen">
+    <div class="results-container">
+      <h2 class="results-title" id="results-title">🎊 冒険クリア！</h2>
+      <div class="results-stats">
+        <div class="stat-row">
+          <span class="stat-label">正答率</span>
+          <span class="stat-value" id="stat-accuracy">85%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">解いた問題</span>
+          <span class="stat-value" id="stat-questions">24問</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">残りHP</span>
+          <span class="stat-value" id="stat-hp">35/50</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">クリアタイム</span>
+          <span class="stat-value" id="stat-time">5:23</span>
+        </div>
+        <div class="stat-row total-row">
+          <span class="stat-label">合計スコア</span>
+          <span class="stat-value" id="stat-score">12,450</span>
+        </div>
+      </div>
+      <div class="highscore-notice" id="highscore-notice" style="display:none">
+        <span class="trophy">🏆</span>
+        <span>ハイスコア更新！</span>
+      </div>
+      <button id="btn-result-home" class="menu-btn menu-btn-primary">
+        <span class="btn-icon">🏠</span>
+        <span class="btn-text">ホームにもどる</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== 学習記録画面 ========== -->
+  <section id="screen-records" class="screen">
+    <div class="records-container">
+      <h2 class="screen-title">📊 学習記録</h2>
+      <div class="records-tabs">
+        <button class="tab-btn active" data-tab="1">1年</button>
+        <button class="tab-btn" data-tab="2">2年</button>
+        <button class="tab-btn" data-tab="3">3年</button>
+        <button class="tab-btn" data-tab="4">4年</button>
+        <button class="tab-btn" data-tab="5">5年</button>
+        <button class="tab-btn" data-tab="6">6年</button>
+      </div>
+      <div class="records-summary" id="records-summary">
+        <span class="summary-item">挑戦: <strong id="total-attempts">0</strong>回</span>
+        <span class="summary-item">正答率: <strong id="total-accuracy">0</strong>%</span>
+      </div>
+      <div class="kanji-grid" id="kanji-record-grid">
+        <!-- JSで動的生成 -->
+      </div>
+      <button id="btn-back-records" class="back-btn">← もどる</button>
+    </div>
+  </section>
+
+  <!-- ========== ハイスコア画面 ========== -->
+  <section id="screen-highscore" class="screen">
+    <div class="highscore-container">
+      <h2 class="screen-title">🏆 ハイスコア</h2>
+      <div class="highscore-list" id="highscore-list">
+        <!-- JSで動的生成 -->
+      </div>
+      <button id="btn-back-highscore" class="back-btn">← もどる</button>
+    </div>
+  </section>
+
+  <!-- ========== ゲームオーバー画面 ========== -->
+  <section id="screen-gameover" class="screen">
+    <div class="gameover-container">
+      <h2 class="gameover-title">💀 やられた…</h2>
+      <p class="gameover-floor" id="gameover-floor">2面でたおれた</p>
+      <div class="results-stats">
+        <div class="stat-row">
+          <span class="stat-label">正答率</span>
+          <span class="stat-value" id="go-stat-accuracy">60%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">スコア</span>
+          <span class="stat-value" id="go-stat-score">3,200</span>
+        </div>
+      </div>
+      <button id="btn-gameover-home" class="menu-btn menu-btn-primary">
+        <span class="btn-icon">🏠</span>
+        <span class="btn-text">ホームにもどる</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- スクリプト -->
+  <script src="js/AudioManager.js"></script>
+  <script src="js/GameState.js"></script>
+  <script src="js/CardSystem.js"></script>
+  <script src="js/KanjiChallenge.js"></script>
+  <script src="js/EnemyAI.js"></script>
+  <script src="js/BattleSystem.js"></script>
+  <script src="js/LearningRecord.js"></script>
+  <script src="js/ScoreSystem.js"></script>
+  <script src="js/UIRenderer.js"></script>
+  <script src="js/WorldMap.js"></script>
+  <script src="js/RelicSystem.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
